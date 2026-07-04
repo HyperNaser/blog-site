@@ -10,7 +10,7 @@ from models import init_models
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    await init_models(engine)
+    init_models()
     yield
     await engine.dispose()
 
